@@ -1,0 +1,18 @@
+{
+  "version": "alpha-v0.1.0",
+  "locked_at": "2026-02-19T23:51:10",
+  "artifacts": {
+    "snapshot": {
+      "path": "snapshots/calendar-app-alpha-v0.1.0-20260219-235110.tar.gz",
+      "sha256": "8b874ac1fef4e50d2e5a30b37cab94d54bed9b9ce2ce11c1a3a407f29bdae2e3"
+    }
+  },
+  "checksums": {
+    "app.js": "acd978ae918393ff1d41b10db59babdb42cccb8a9a0dd4d82d7038e8f0acd41f",
+    "index.html": "9df7625d5f706858ac8f03fe3d2c86a5ca6c5a3e19b90bc697cd29a7f5666cc3",
+    "styles.css": "aaf0a13e708af0911ef046e63557ffe4d76017885b9c88288bde954e06b67c29",
+    "sheet.js": "d4b3b38354babbe07fb8fd945002b00b1cd6bce40e8d0a889c3adc0e3e120a25",
+    "server.py": "05d801870f279842c63ddf844f5862876320fadbd75e9e17c68c53c2026f4735"
+  },
+  "release_status": "LOCKED_ALPHA"
+}

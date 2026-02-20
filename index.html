@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calendar App</title>
+    <link rel="stylesheet" href="styles.css?v=20260219ah" />
+  </head>
+  <body>
+    <main class="calendar-app">
+      <aside class="sidebar" aria-label="Calendar projects">
+        <div class="sidebar-header">
+          <h2>Projects</h2>
+          <div class="sidebar-header-actions">
+            <button id="unhideAllBtn" type="button" class="nav-btn">Unhide All</button>
+            <button id="addFolderBtn" type="button" class="nav-btn">+ Project</button>
+          </div>
+        </div>
+        <div id="folderList" class="folder-list"></div>
+        <section class="mini-panel">
+          <h3 id="miniMonthLabel" class="mini-month-label"></h3>
+          <div id="miniCalendar" class="mini-calendar" aria-label="Mini calendar"></div>
+        </section>
+      </aside>
+
+      <section class="calendar-main">
+        <header class="calendar-toolbar">
+          <div class="toolbar-left">
+            <button id="prevMonth" class="nav-btn" aria-label="Previous month">&lt;</button>
+            <button id="nextMonth" class="nav-btn" aria-label="Next month">&gt;</button>
+            <button id="todayBtn" class="nav-btn" type="button">Today</button>
+          </div>
+          <div class="toolbar-right">
+            <div class="view-switch primary-view-switch" aria-label="Main view">
+              <button id="viewMonthBtn" type="button" class="view-pill active">Calendar</button>
+              <button id="viewListBtn" type="button" class="view-pill">List</button>
+              <button id="viewGanttBtn" type="button" class="view-pill">Gantt</button>
+            </div>
+            <label class="import-compact">
+              <span>Import CSV</span>
+              <input id="csvFileInput" type="file" accept=".csv,text/csv" />
+            </label>
+            <button id="importCsvBtn" type="button" class="nav-btn">Import</button>
+            <button id="exportIcsBtn" type="button" class="nav-btn">Export iCal</button>
+            <button id="exportBackupBtn" type="button" class="nav-btn">Export Backup</button>
+            <button id="importBackupBtn" type="button" class="nav-btn">Import Backup</button>
+            <input id="backupFileInput" type="file" accept=".json,application/json" hidden />
+          </div>
+        </header>
+        <h1 id="monthLabel" class="month-label"></h1>
+        <p id="importStatus" class="import-status" role="status" aria-live="polite"></p>
+
+        <section id="monthView" class="month-view">
+          <div class="calendar-controls">
+            <div id="calendarScaleSwitch" class="view-switch calendar-scale-switch" aria-label="Calendar scale">
+              <button id="calendarDayBtn" type="button" class="view-pill">Day</button>
+              <button id="calendarWeekBtn" type="button" class="view-pill">Week</button>
+              <button id="calendarMonthBtn" type="button" class="view-pill active">Month</button>
+            </div>
+          </div>
+          <section id="weekdaysRow" class="weekdays" aria-label="Weekdays"></section>
+
+          <section id="calendarBoard" class="calendar-board" aria-label="Calendar board">
+            <section id="calendarGrid" class="calendar-grid" aria-label="Calendar dates"></section>
+            <div id="eventLayer" class="event-layer" aria-hidden="true"></div>
+          </section>
+        </section>
+
+        <section id="listView" class="list-view" hidden>
+          <div class="list-header">
+            <h2>Events Database</h2>
+            <div class="list-actions">
+              <button id="listUndoBtn" type="button" class="nav-btn">Undo</button>
+              <button id="addListColumnBtn" type="button" class="nav-btn">+ Column</button>
+              <button id="newListEventBtn" type="button" class="nav-btn">+ Top Row</button>
+              <button id="newListEventBottomBtn" type="button" class="nav-btn">+ Bottom Row</button>
+            </div>
+          </div>
+          <div class="list-table-wrap">
+            <table class="event-table">
+              <thead id="listTableHead">
+                <tr id="listTableHeadRow"></tr>
+              </thead>
+              <tbody id="listTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="ganttView" class="gantt-view" hidden>
+          <div class="gantt-controls">
+            <div class="view-switch gantt-scale-switch" aria-label="Gantt scale">
+              <button id="ganttDayScaleBtn" type="button" class="view-pill active">Day</button>
+              <button id="ganttWeekScaleBtn" type="button" class="view-pill">Week</button>
+              <button id="ganttMonthScaleBtn" type="button" class="view-pill">Month</button>
+            </div>
+          </div>
+          <div id="ganttShell" class="gantt-shell"></div>
+        </section>
+      </section>
+    </main>
+
+    <dialog id="eventDialog" class="event-dialog">
+      <form method="dialog" id="eventForm">
+        <h2 id="dialogDateLabel">Add Event</h2>
+        <label for="eventCalendarSelect">Calendar</label>
+        <select id="eventCalendarSelect" required></select>
+        <label for="eventText">Event</label>
+        <input id="eventText" name="eventText" type="text" maxlength="100" required />
+        <ul id="selectedDateEvents" class="selected-events"></ul>
+
+        <menu>
+          <button id="cancelEventBtn" type="button" class="secondary">Cancel</button>
+          <button id="saveEvent" value="default" class="primary">Save</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <div id="eventContextMenu" class="event-context-menu" hidden></div>
+
+    <script src="app.js?v=20260219aw"></script>
+    <script src="sheet.js?v=20260219u"></script>
+  </body>
+</html>

@@ -1,0 +1,9 @@
+[build]
+publish = "."
+
+[[redirects]]
+from = "/api/*"
+to = "https://YOUR-RENDER-API.onrender.com/api/:splat"
+status = 200
+force = true
+
